@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KESTREL-9: Archipelago Air Ops</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="viewport">
+    <canvas id="webgl-canvas"></canvas>
+    <canvas id="hud-canvas"></canvas>
+
+    <!-- In-Flight Mission Bar -->
+    <div id="flight-bar" class="hidden">
+      <div class="flight-pill">
+        <span id="mission-badge" class="badge">SORTIE</span>
+        <span id="mission-objective">Fly through checkpoint rings</span>
+      </div>
+      <div class="flight-actions">
+        <button id="btn-mute" class="icon-btn" title="Toggle Audio (N)">AUDIO: ON</button>
+        <button id="btn-help" class="icon-btn" title="Toggle Controls (H)">CONTROLS</button>
+        <button id="btn-pause" class="icon-btn" title="Pause / Menu (Esc)">MENU</button>
+      </div>
+    </div>
+
+    <!-- Controls Quick-Help Drawer -->
+    <div id="controls-drawer" class="hidden">
+      <div class="drawer-title">FLIGHT CONTROLS</div>
+      <div class="controls-grid">
+        <div><kbd>W</kbd> / <kbd>S</kbd> or <kbd>↑</kbd> / <kbd>↓</kbd></div><div>Pitch Down / Up</div>
+        <div><kbd>A</kbd> / <kbd>D</kbd> or <kbd>←</kbd> / <kbd>→</kbd></div><div>Roll Left / Right</div>
+        <div><kbd>Q</kbd> / <kbd>E</kbd></div><div>Yaw / Rudder</div>
+        <div><kbd>Shift</kbd> / <kbd>Ctrl</kbd></div><div>Throttle Up / Down</div>
+        <div><kbd>F</kbd> / <kbd>G</kbd></div><div>Flaps / Landing Gear</div>
+        <div><kbd>B</kbd> / <kbd>Space</kbd></div><div>Airbrake / Wheel Brake</div>
+        <div><kbd>V</kbd> / <kbd>M</kbd></div><div>Camera / Mouse-Stick</div>
+      </div>
+    </div>
+
+    <!-- Title / Hangar Screen -->
+    <div id="title-screen">
+      <div class="hangar-panel">
+        <div class="brand-row">
+          <div class="brand-tag">ARCHIPELAGO AIR OPS // TACTICAL FLIGHT SIM</div>
+          <h1 class="game-title">KESTREL-9</h1>
+          <p class="game-subtitle">
+            Master throttle, bank discipline, fuel, and crosswind landings across a volcanic island chain.
+          </p>
+        </div>
+
+        <div class="mission-grid" id="mission-list">
+          <button class="mission-card selected" data-mission="canyon">
+            <div class="m-header">
+              <span class="m-num">01</span>
+              <span class="m-diff diff-med">SLALOM</span>
+            </div>
+            <div class="m-name">Canyon Ring Slalom</div>
+            <div class="m-desc">Thread 10 glowing gates through the basalt gorge and return to base.</div>
+          </button>
+
+          <button class="mission-card" data-mission="recon">
+            <div class="m-header">
+              <span class="m-num">02</span>
+              <span class="m-diff diff-med">RECON</span>
+            </div>
+            <div class="m-name">Coastal Recon &amp; Drop</div>
+            <div class="m-desc">Fly low over 3 island beacons to drop supplies, then land at Runway 01.</div>
+          </button>
+
+          <button class="mission-card" data-mission="storm">
+            <div class="m-header">
+              <span class="m-num">03</span>
+              <span class="m-diff diff-hard">APPROACH</span>
+            </div>
+            <div class="m-name">Stormy Crosswind Landing</div>
+            <div class="m-desc">Crab into 14 kt gusts, follow the 4-light PAPI, and stick the touchdown.</div>
+          </button>
+
+          <button class="mission-card" data-mission="free">
+            <div class="m-header">
+              <span class="m-num">04</span>
+              <span class="m-diff diff-easy">SANDBOX</span>
+            </div>
+            <div class="m-name">Free Flight</div>
+            <div class="m-desc">Explore the volcanic archipelago, practice touch-and-goes, and test stalls.</div>
+          </button>
+        </div>
+
+        <div class="hangar-footer">
+          <div class="quick-keys">
+            <span><kbd>W</kbd><kbd>S</kbd> Pitch</span>
+            <span><kbd>A</kbd><kbd>D</kbd> Roll</span>
+            <span><kbd>Shift</kbd>/<kbd>Ctrl</kbd> Throttle</span>
+            <span><kbd>G</kbd> Gear</span>
+            <span><kbd>F</kbd> Flaps</span>
+            <span><kbd>V</kbd> Camera</span>
+          </div>
+          <button id="btn-launch" class="primary-btn">LAUNCH SORTIE</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Debrief / Pause Screen -->
+    <div id="debrief-screen" class="hidden">
+      <div class="debrief-panel">
+        <div id="debrief-status" class="debrief-status">SORTIE COMPLETE</div>
+        <h2 id="debrief-title" class="debrief-title">Clean Touchdown</h2>
+        <p id="debrief-subtitle" class="debrief-subtitle">Aircraft recovered at Archipelago Airfield.</p>
+
+        <div id="debrief-stats" class="stats-grid"></div>
+
+        <div class="debrief-actions">
+          <button id="btn-resume" class="secondary-btn hidden">RESUME FLIGHT</button>
+          <button id="btn-retry" class="primary-btn">FLY AGAIN</button>
+          <button id="btn-hangar" class="secondary-btn">RETURN TO HANGAR</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
